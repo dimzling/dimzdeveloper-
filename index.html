@@ -432,4 +432,265 @@ section.active .section-image{opacity:1;transform:translateY(0);}
     <div class="project-card">
       <iframe width="300" height="200" src="https://www.youtube.com/embed/-u3vE84Wo_U"
         title="React Project Portofolio" frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+      <p>React Project Portofolio</p>
+    </div>
+
+    <!-- Website Top Up bagian 1 -->
+    <div class="project-card">
+      <iframe width="300" height="200" src="https://www.youtube.com/embed/Fk9OgwwI4SQ"
+        title="Website Top Up bagian 1" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+      <p>Website Top Up bagian 1</p>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+<h2>Testimonials</h2>
+<div class="skills-grid">
+  <div class="skill-card"><p>"Dimas adalah developer berbakat dengan sentuhan futuristik yang unik, membuat website kami hidup dan interaktif."</p><strong>- Client A</strong></div>
+  <div class="skill-card"><p>"Desain UI/UX Dimas membuat aplikasi kami mudah digunakan dan sangat estetik."</p><strong>- Client B</strong></div>
+  <div class="skill-card"><p>"Proyek selesai tepat waktu dan hasilnya luar biasa, animasi neon dan UX-nya keren banget!"</p><strong>- Client C</strong></div>
+</div>
+</section>
+
+<section id="awards">
+<h2>Awards & Achievements</h2>
+<div class="skills-grid">
+  <div class="skill-card"><strong>Best Portfolio 2023</strong><p>Pengakuan internasional untuk desain futuristik dan interaktif.</p></div>
+  <div class="skill-card"><strong>Top Neon Developer</strong><p>Diberikan oleh komunitas web designer untuk inovasi neon-futuristic design.</p></div>
+  <div class="skill-card"><strong>UI/UX Excellence Award</strong><p>Penghargaan untuk prototipe dan animasi interaktif terbaik.</p></div>
+</div>
+</section>
+
+<section id="funfacts">
+<h2>Fun Facts</h2>
+<div class="skills-grid">
+  <div class="skill-card"><strong>5+</strong><p>Tahun pengalaman di frontend development</p></div>
+  <div class="skill-card"><strong>50+</strong><p>Proyek selesai dengan hasil memuaskan</p></div>
+  <div class="skill-card"><strong>20+</strong><p>Klien puas di seluruh dunia</p></div>
+  <div class="skill-card"><strong>100+</strong><p>Jam eksperimen animasi neon futuristik</p></div>
+</div>
+</section>
+
+<section id="contact">
+  <h2>Kontak Saya</h2>
+  <p>Saya senang bekerja sama pada proyek baru. Silakan kirim pesan melalui form di bawah:</p>
+  
+  <div class="contact-container">
+    <!-- MAP NEON -->
+<div class="contact-map neon-box">
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.123456789!2d111.449876!3d-7.004321!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e78e4abcdef12345%3A0xabcdef1234567890!2sJln%20KH%20Ridwan%20No%2013%2C%20Randublatung%2C%20Blora!5e0!3m2!1sen!2sid!4v169454625!5m2!1sen!2sid" 
+    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+    </div>
+
+    <!-- CONTACT FORM -->
+    <div class="contact-form neon-box">
+      <form id="contactForm">
+        <input type="text" placeholder="Nama Anda" required>
+        <input type="email" placeholder="Email Anda" required>
+        <textarea placeholder="Pesan Anda" required></textarea>
+        <button type="submit">Kirim Pesan</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox">
+<span class="close">&times;</span>
+<img class="lightbox-content" id="lightbox-img">
+<p id="lightbox-caption"></p>
+</div>
+<script src="js/script.js"></script>
+<script>
+// ===== LOGIN =====
+const loginForm = document.getElementById('loginForm');
+const loginBox = document.getElementById('loginBox');
+const burger = document.getElementById('burger');
+const sidebar = document.getElementById('sidebar');
+const loginMessage = document.createElement('div');
+loginMessage.id = "loginMessage";
+loginMessage.innerText = "Welcome, Dimas!";
+loginBox.prepend(loginMessage);
+
+// hide all sections initially
+const sections = document.querySelectorAll('section');
+sections.forEach(sec => sec.style.display = 'none');
+
+loginForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const userId = document.getElementById('userId').value;
+  const password = document.getElementById('password').value;
+
+  if (userId === "dimas" && password === "dimas999") {
+    loginMessage.classList.add('show');
+
+    setTimeout(() => {
+      loginBox.classList.add('success');
+
+      setTimeout(() => {
+        loginBox.style.display = 'none';
+        burger.style.display = 'flex';
+
+        // show sections with slide-in
+        sections.forEach((sec, index) => {
+          setTimeout(() => {
+            sec.style.display = 'flex';
+            slideInText(sec);
+          }, index * 300);
+        });
+
+      }, 1000);
+    }, 800);
+
+  } else {
+    alert("User ID atau Password salah!");
+  }
+});
+
+// ===== BURGER MENU =====
+burger.addEventListener('click', () => {
+  sidebar.classList.toggle('active');
+  burger.classList.toggle('active');
+});
+function toggleSidebar() {
+  sidebar.classList.remove('active');
+  burger.classList.remove('active');
+}
+
+// ===== SCROLL TO SECTION =====
+function scrollToSection(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ===== SLIDE-IN TEXT =====
+function slideInText(section = null) {
+  const targetSections = section ? [section] : document.querySelectorAll('section');
+
+  targetSections.forEach(sec => {
+    if (!sec.classList.contains('active')) {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) {
+        sec.classList.add('active');
+
+        const texts = sec.querySelectorAll('p, .section-text, h1, h2, h3');
+        texts.forEach((el, index) => {
+          const dir = Math.random() > 0.5 ? 'slide-left' : 'slide-right';
+          el.style.opacity = 0;
+          el.style.transform = dir === 'slide-left' ? 'translateX(-50px)' : 'translateX(50px)';
+          setTimeout(() => {
+            el.style.transition = 'all 0.6s ease-out';
+            el.style.opacity = '1';
+            el.style.transform = 'translateX(0)';
+          }, index * 150);
+        });
+
+        const img = sec.querySelector('.section-image');
+        if (img) {
+          img.style.opacity = 0;
+          img.style.transform = 'translateY(50px)';
+          setTimeout(() => {
+            img.style.transition = 'all 0.6s ease-out';
+            img.style.opacity = '1';
+            img.style.transform = 'translateY(0)';
+          }, 300);
+        }
+      }
+    }
+  });
+}
+window.addEventListener('scroll', () => slideInText());
+window.addEventListener('load', () => slideInText());
+
+// ===== LIGHTBOX =====
+const projectCards = document.querySelectorAll('.project-card');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const closeBtn = document.querySelector('.lightbox .close');
+
+projectCards.forEach(card => {
+  card.addEventListener('click', () => {
+    lightbox.style.display = 'flex';
+    lightboxImg.src = card.querySelector('img').src;
+    lightboxCaption.innerText = card.querySelector('p').innerText;
+  });
+});
+
+closeBtn.addEventListener('click', () => { lightbox.style.display = 'none'; });
+lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.style.display = 'none'; });
+
+// ===== CONTACT FORM =====
+const contactForm = document.getElementById('contactForm');
+contactForm.addEventListener('submit', e => {
+  e.preventDefault();
+  alert("Terima kasih! Pesan Anda telah terkirim.");
+  contactForm.reset();
+});
+
+// ===== TYPEWRITER TEXT =====
+const homeText = "Halo, Saya Dimas Putra Pratama";
+const aboutTextBox = "Seorang Frontend Developer & Designer yang berfokus pada pembuatan pengalaman web modern, interaktif, responsif, serta berorientasi pada detail visual untuk menghadirkan antarmuka yang elegan dan fungsional Frontend Developer & Designer yang menggabungkan kreativitas dengan teknologi untuk menciptakan website modern, interaktif, responsif, dan ramah pengguna Membantu membangun pengalaman web yang modern, interaktif, dan responsif dengan sentuhan desain yang estetik serta performa yang optimal Frontend Developer & Designer yang berkomitmen menghadirkan pengalaman digital inovatif melalui desain elegan, performa cepat, serta interaksi yang memikat pengguna.";
+
+setTimeout(() => {
+  typeWriter("home-text", homeText, 100, () => {
+    typeWriter("about-text-box", aboutTextBox, 50);
+  });
+}, 2000);
+
+function typeWriter(elementId, text, speed, callback) {
+  const element = document.getElementById(elementId);
+  element.classList.add("typewriter");
+  element.innerHTML = "";
+  let i = 0;
+
+  function typing() {
+    if (i < text.length) {
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    } else if (callback) {
+      callback();
+    }
+  }
+
+  typing();
+}
+
+// ===== SOCIAL ICON HOVER EFFECT =====
+const socialLinks = document.querySelectorAll('.social-link');
+socialLinks.forEach(link => {
+  link.addEventListener('mouseenter', () => {
+    link.style.boxShadow = "0 0 35px #00ffe5, 0 0 60px #ff00ff, 0 0 80px #ff00ff";
+  });
+  link.addEventListener('mouseleave', () => {
+    link.style.boxShadow = "0 0 15px #00ffe5, 0 0 25px #ff00ff";
+  });
+});
+
+  document.addEventListener("DOMContentLoaded", function () {
+    let audio = document.getElementById("bg-music");
+    audio.volume = 0.5; // atur volume musik
+    let playPromise = audio.play();
+    
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // kalau autoplay gagal, musik jalan saat user klik layar
+        document.body.addEventListener("click", () => {
+          audio.play();
+        }, { once: true });
+      });
+    }
+  });
+
+</script>
+</body>
+</html>
