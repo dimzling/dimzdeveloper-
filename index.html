@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{color:#fff;background:#0a0a0f;overflow-x:hidden;transition:0.5s;}
+.bg-video{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-1;filter:brightness(0.35) contrast(1.3);}
+button,.btn{cursor:pointer;transition:all 0.4s ease;}
+
+/* ===== LOGIN BOX ===== */
+.login-box{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:340px;padding:35px;border-radius:18px;background:rgba(255,255,255,0.05);backdrop-filter:blur(25px);text-align:center;box-shadow:0 0 25px #00ffe5,0 0 50px #ff00ff;border:1px solid rgba(0,255,255,0.4);z-index:10;animation:portalAppear 1s forwards;}
+.login-box h2{color:#00ffe5;text-shadow:0 0 10px #00ffe5;margin-bottom:20px;letter-spacing:2px;font-size:22px;}
+.profile-photo{width:100px;height:100px;border-radius:50%;margin:0 auto 25px;overflow:hidden;border:2px solid #00ffe5;}
+.profile-photo img{width:100%;height:100%;object-fit:cover;}
+.login-box input{width:100%;padding:14px;margin:10px 0;border:none;border-radius:10px;background:rgba(255,255,255,0.08);color:#fff;outline:none;font-size:15px;box-shadow:inset 0 0 5px rgba(0,255,255,0.2);}
+.login-box input::placeholder{color:#bbb;}
+.login-box button{width:100%;padding:14px;margin-top:15px;border:none;border-radius:10px;font-weight:bold;font-size:16px;background:linear-gradient(135deg,#00ffe5,#ff00ff);color:#000;box-shadow:0 0 12px #00ffe5,0 0 25px #ff00ff;}
+.login-box button:hover{transform:translateY(-2px);background:linear-gradient(135deg,#00bcd4,#ff33ff);box-shadow:0 0 25px #00ffe5,0 0 40px #ff00ff;}
+@keyframes portalAppear{0%{transform:translate(-50%,-50%) scale(0) rotate(0deg);opacity:0;}50%{transform:translate(-50%,-50%) scale(1.1) rotate(10deg);opacity:1;}100%{transform:translate(-50%,-50%) scale(1) rotate(0deg);opacity:1;}}
+#loginBox.success{animation:portalDisappear 1s forwards;}
+@keyframes portalDisappear{0%{transform:translate(-50%,-50%) scale(1) rotate(0deg);opacity:1;}50%{transform:translate(-50%,-50%) scale(0.8) rotate(15deg);opacity:0.7;}100%{transform:translate(-50%,-50%) scale(0) rotate(360deg);opacity:0;}}
+#loginMessage{color:#00ffe5;font-weight:bold;margin-bottom:10px;text-shadow:0 0 15px #00ffe5;opacity:0;transition:0.6s;}
+#loginMessage.show{opacity:1;}
+
+/* ===== BURGER MENU ===== */
+#burger{position:fixed;top:20px;left:20px;z-index:11;cursor:pointer;width:35px;height:26px;display:none;flex-direction:column;justify-content:space-between;transition:all 0.3s ease;}
+#burger div{height:4px;background:#00ffe5;border-radius:2px;transition:0.4s;}
+#burger.active div:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+#burger.active div:nth-child(2){opacity:0;}
+#burger.active div:nth-child(3){transform:rotate(-45deg) translate(6px,-6px);}
+
+/* ===== SIDEBAR ===== */
+#sidebar{position:fixed;top:0;left:-280px;width:280px;height:100%;background:rgba(0,0,0,0.9);backdrop-filter:blur(25px);padding-top:70px;transition:0.5s ease;z-index:9;display:flex;flex-direction:column;gap:25px;}
+#sidebar.active{left:0;}
+#sidebar a{color:#fff;text-decoration:none;padding:15px 30px;font-weight:600;border-left:4px solid transparent;transition:0.3s;position:relative;}
+#sidebar a:hover{border-left:4px solid #00ffe5;color:#00ffe5;}
+#sidebar a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:#00ffe5;transform:scaleX(0);transform-origin:right;transition:0.3s;}
+#sidebar a:hover::after{transform:scaleX(1);transform-origin:left;}
+
+/* ===== SECTIONS ===== */
+section{display:none;min-height:100vh;padding:120px 40px;flex-direction:column;justify-content:center;align-items:center;text-align:center;opacity:0;transform:translateY(50px);transition:all 0.8s cubic-bezier(0.25,1,0.5,1);}
+section.active{display:flex;opacity:1;transform:translateY(0);}
+section h1,section h2{margin-bottom:20px;color:#00ffe5;text-shadow:0 0 12px #00ffe5,0 0 30px #ff00ff;font-weight:700;}
+section p,.section-text{max-width:720px;margin-bottom:20px;color:#ccc;line-height:1.7;opacity:0;transform:translateX(-50px);transition:all 0.8s ease-out;}
+.slide-left {transform:translateX(-100px);opacity:0;}
+.slide-right {transform:translateX(100px);opacity:0;}
+section.active .slide-left,
+section.active .slide-right {transform:translateX(0);opacity:1;}
+.section-image{width:160px;height:160px;margin:0 auto 25px;border-radius:50%;overflow:hidden;border:3px solid #00ffe5;box-shadow:0 0 25px #00ffe5,0 0 50px #ff00ff;opacity:0;transform:translateY(-30px);transition:all 0.8s ease-out;}
+section.active .section-image{opacity:1;transform:translateY(0);}
+.section-image img{width:100%;height:100%;object-fit:cover;}
+.skill-card,.project-card{transition:transform 0.5s ease,box-shadow 0.5s ease;}
+.skill-card:hover,.project-card:hover{transform:translateY(-8px) scale(1.05);box-shadow:0 0 25px #00ffe5,0 0 40px #ff00ff,0 0 60px #ff00ff;}
+.btn{padding:14px 28px;border:none;border-radius:10px;background:#00ffe5;color:#000;font-weight:bold;font-size:15px;box-shadow:0 0 12px #00ffe5,0 0 25px #ff00ff;}
+.btn:hover{background:#ff00ff;color:#fff;transform:translateY(-3px);box-shadow:0 0 25px #00ffe5,0 0 35px #ff00ff;}
+.skills-grid,.projects-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:25px;margin-top:25px;}
+.skill-card{background:rgba(0,255,229,0.1);border:2px solid #00ffe5;border-radius:14px;padding:25px;text-align:center;box-shadow:0 0 18px #00ffe5,0 0 35px #ff00ff;}
+.project-card{background:rgba(0,255,229,0.05);border:2px solid #00ffe5;border-radius:14px;overflow:hidden;width:220px;text-align:center;cursor:pointer;box-shadow:0 0 18px #00ffe5,0 0 30px #ff00ff;}
+.project-card img{width:100%;height:160px;object-fit:cover;display:block;}
+.project-card p{color:#00ffe5;margin:12px 0;font-weight:600;font-size:14px;}
+#contact form{display:flex;flex-direction:column;gap:18px;max-width:450px;margin:25px auto;}
+#contact input,#contact textarea{padding:14px;border-radius:10px;border:none;outline:none;background:rgba(255,255,255,0.05);color:#fff;box-shadow:inset 0 0 8px rgba(0,255,255,0.3);transition:0.3s;}
+#contact input:focus,#contact textarea:focus{background:rgba(255,255,255,0.1);}
+#contact textarea{resize:none;min-height:140px;}
+#contact button{padding:14px;border:none;border-radius:10px;background:linear-gradient(135deg,#00ffe5,#ff00ff);color:#000;font-weight:bold;cursor:pointer;transition:0.4s;}
+#contact button:hover{background:linear-gradient(135deg,#00bcd4,#ff33ff);transform:translateY(-3px);}
+.neon-box {
+  background: rgba(0,255,229,0.05);
+  border: 2px solid #00ffe5;
+  border-radius: 16px;
+  padding: 15px;
+  box-shadow: 0 0 20px #00ffe5, 0 0 40px #ff00ff, inset 0 0 15px #00ffe5;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.neon-box:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 0 35px #00ffe5, 0 0 60px #ff00ff, inset 0 0 25px #00ffe5;
+}
+
+/* FLEX CONTAINER */
+.contact-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.contact-map {
+  flex: 1 1 400px;
+  min-height: 300px;
+  overflow: hidden;
+}
+
+.contact-form {
+  flex: 1 1 400px;
+  max-width: 500px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .contact-map, .contact-form{
+    flex: 1 1 100%;
+  }
+}
+
+/* ===== NEW SECTIONS ===== */
+#experience,#testimonials,#awards,#funfacts{padding:100px 20px;}
+.card{background:rgba(0,255,229,0.05);border:2px solid #00ffe5;border-radius:14px;padding:20px;margin:10px;flex:1 1 250px;box-shadow:0 0 15px #00ffe5,0 0 25px #ff00ff;transition:0.4s;}
+.card:hover{transform:translateY(-5px) scale(1.03);box-shadow:0 0 25px #00ffe5,0 0 35px #ff00ff;}
+.card h3{color:#00ffe5;margin-bottom:10px;}
+.card p{color:#ccc;line-height:1.5;font-size:14px;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){section{padding:80px 20px;}.skills-grid,.projects-grid{gap:15px;}.project-card,.skill-card{width:45%;}.card{flex:1 1 45%;}}
+@media(max-width:480px){.project-card,.skill-card{width:100%;}.card{flex:1 1 100%;}#sidebar{width:220px;padding-top:60px;}#burger{top:15px;left:15px;width:28px;height:22px;}}
+.about-box {
+  background: rgba(0,255,229,0.1);
+  border: 2px solid #00ffe5;
+  border-radius: 14px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 700px;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 0 15px #00ffe5, 0 0 30px #ff00ff;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.about-box:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 0 25px #00ffe5, 0 0 40px #ff00ff, 0 0 60px #ff00ff;
+}
+#about-text-box {
+  background: rgba(0, 255, 229, 0.05); /* semi transparan */
+  border: 2px solid #00ffe5;           /* garis neon */
+  border-radius: 16px;
+  padding: 20px;
+  margin: 20px 0;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  backdrop-filter: blur(10px);         /* efek blur belakang */
+  box-shadow: 0 0 20px #00ffe5, 0 0 40px #00ffe5 inset;
+  transition: 0.4s;
+}
+
+/* optional: efek hover lebih glowing */
+#about-text-box:hover {
+  box-shadow: 0 0 30px #00ffe5, 0 0 60px #00ffe5 inset;
+}
+/* ===== SOCIAL MEDIA ===== */
+#social {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+#social h2 {
+  color: #00ffe5;
+  text-shadow: 0 0 12px #00ffe5, 0 0 30px #ff00ff;
+  margin-bottom: 15px;
+}
+
+#social p {
+  color: #ccc;
+  margin-bottom: 30px;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.social-link {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(0, 255, 229, 0.1);
+  border: 2px solid #00ffe5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00ffe5;
+  font-size: 22px;
+  box-shadow: 0 0 15px #00ffe5, 0 0 25px #ff00ff;
+  transition: 0.4s;
+  position: relative;
+}
+
+.social-link:hover {
+  transform: translateY(-6px) scale(1.1);
+  background: linear-gradient(135deg, #00ffe5, #ff00ff);
+  color: #fff;
+  box-shadow: 0 0 25px #00ffe5, 0 0 45px #ff00ff, 0 0 60px #ff00ff;
+}
+</style>
+</head>
+<body>
+
+<video class="bg-video" autoplay muted loop>
+  <source src="https://files.catbox.moe/lm2b84.mp4" type="video/mp4">
+</video>
+
+<audio id="bg-music" autoplay loop>
+  <source src="https://files.catbox.moe/lm2b84.mp4" type="audio/mp3">
+</audio>
+
+<div class="login-box" id="loginBox">
+<h2>LOGIN</h2>
+<div class="profile-photo"><img src="https://files.catbox.moe/gfijkk.jpg"></div>
+<form id="loginForm">
+<input type="text" id="userId" placeholder="User ID" required>
+<input type="password" id="password" placeholder="Password" required>
+<button type="submit">Login</button>
+</form>
+</div>
+
+<div id="burger"><div></div><div></div><div></div></div>
+<div id="sidebar">
+<a href="#home" onclick="toggleSidebar()">Home</a>
+<a href="#about" onclick="toggleSidebar()">About</a>
+<a href="#skills" onclick="toggleSidebar()">Skills</a>
+<a href="#experience" onclick="toggleSidebar()">Experience</a>
+<a href="#projects" onclick="toggleSidebar()">Projects</a>
+<a href="#services" onclick="toggleSidebar()">Services</a>
+<a href="#blog" onclick="toggleSidebar()">Blog</a>
+<a href="#testimonials" onclick="toggleSidebar()">Testimonials</a>
+<a href="#awards" onclick="toggleSidebar()">Awards</a>
+<a href="#funfacts" onclick="toggleSidebar()">Fun Facts</a>
+<a href="#contact" onclick="toggleSidebar()">Contact</a>
+</div>
+
+<!-- HOME SECTION -->
+<section id="home">
+  <div class="section-image">
+    <img src="https://files.catbox.moe/gfijkk.jpg" alt="Foto Profil">
+  </div>
+
+  <div class="home-content">
+    <h1 id="home-text"></h1>
+    <p id="about-text-box"></p>
+
+    <!-- SOCIAL SECTION -->
+    <div id="social">
+      <div class="social-icons">
+        <a href="https://facebook.com" target="_blank" class="social-link">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://twitter.com" target="_blank" class="social-link">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        <a href="https://instagram.com" target="_blank" class="social-link">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://github.com" target="_blank" class="social-link">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://linkedin.com" target="_blank" class="social-link">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="about">
+  <!-- Gambar Section -->
+  <div class="section-image">
+    <img src="https://files.catbox.moe/sxh2ir.jpg" alt="Foto Profil">
+  </div>
+
+  <h2>Tentang Saya</h2>
+
+  <!-- Kotak neon untuk teks About -->
+  <div class="about-box">
+    <div class="about-content">
+      <p>
+        Saya <strong>Dimas</strong>, seorang <strong>Frontend Developer</strong> dengan 
+        ketertarikan pada desain <em>neon futuristik</em>.
+      </p>
+
+      <p>
+        Keahlian saya meliputi <strong>HTML</strong>, <strong>CSS</strong>, 
+        <strong>JavaScript</strong>, <strong>React</strong>, <strong>Tailwind</strong>, 
+        <strong>Figma</strong>, dan <strong>Git</strong>. 
+        Saya senang membuat UI/UX modern, interaktif, dan <em>eye-catching</em>.
+      </p>
+
+      <p>
+        Saya memiliki pengalaman dalam pengembangan web <em>front-end</em> dengan membangun 
+        website responsif, dinamis, serta mudah digunakan menggunakan 
+        <strong>HTML</strong>, <strong>CSS</strong>, <strong>JavaScript</strong>, 
+        dan <strong>React</strong>.
+      </p>
+
+      <p>
+        Untuk mempercepat styling, saya terbiasa menggunakan 
+        <strong>Tailwind CSS</strong> sehingga desain tampak modern dan konsisten. 
+        Dalam hal desain, saya memanfaatkan <strong>Figma</strong> untuk membuat 
+        prototipe UI/UX interaktif sebelum tahap development.
+      </p>
+
+      <p>
+        Saya juga menguasai <strong>Git & GitHub</strong> untuk version control, 
+        kolaborasi tim, serta menjaga kode tetap terstruktur dan berkelanjutan.
+      </p>
+
+      <p>
+        Dengan perpaduan kemampuan teknis dan kreativitas, saya berkomitmen membangun 
+        antarmuka yang tidak hanya menarik secara visual, tetapi juga memberikan 
+        pengalaman pengguna yang nyaman dan intuitif.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<section id="skills">
+<h2>Keahlian</h2>
+<div class="skills-grid">
+  <div class="skill-card"><strong>HTML</strong><p>Menyusun halaman web responsif dengan HTML semantik.</p></div>
+  <div class="skill-card"><strong>CSS</strong><p>Mendesain layout, animasi, dan estetika neon futuristik.</p></div>
+  <div class="skill-card"><strong>JavaScript</strong><p>Interaktivitas dan konten dinamis pada web.</p></div>
+  <div class="skill-card"><strong>React</strong><p>Membangun komponen reusable SPA.</p></div>
+  <div class="skill-card"><strong>Tailwind CSS</strong><p>Pengembangan UI cepat dan responsive.</p></div>
+  <div class="skill-card"><strong>Figma</strong><p>Prototyping UI/UX dan kolaborasi desain.</p></div>
+  <div class="skill-card"><strong>Git</strong><p>Kontrol versi dan pengembangan kolaboratif.</p></div>
+</div>
+</section>
+
+<section id="experience">
+<h2>Pengalaman Kerja</h2>
+<div class="skills-grid">
+  <div class="card"><h3>Frontend Developer - PT Neon Tech</h3><p>Mengembangkan website interaktif untuk klien korporat dengan animasi neon futuristik.</p></div>
+  <div class="card"><h3>UI/UX Designer - Freelance</h3><p>Mendesain prototipe interaktif untuk startup teknologi dan e-commerce.</p></div>
+  <div class="card"><h3>React Developer - Startup XYZ</h3><p>Membangun SPA modern dengan performa tinggi dan komponen reusable.</p></div>
+</div>
+</section>
+
+<section id="projects">
+  <h2>Belajar Program</h2>
+  <p>Beberapa Programer terbaru yang bisa kalian pelajari.</p>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <iframe width="300" height="200" src="https://www.youtube.com/embed/WrReJSbvLfY" 
+        title="Portfolio Responsif" frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen></iframe>
+      <p>Portfolio Responsif</p>
+    </div>
+
+    <div class="project-card">
+      <iframe width="300" height="200" src="https://www.youtube.com/embed/TE4YLE5z5DY" 
+        title="Aplikasi Interaktif" frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen></iframe>
+      <p>Aplikasi Interaktif</p>
+    </div>
+
+    <div class="project-card">
+      <iframe width="300" height="200" src="https://www.youtube.com/embed/q0TvX7oFAug" 
+        title="Jenis-jenis Hosting Website" frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen></iframe>
+      <p>Jenis-jenis Hosting Website</p>
+    </div>
+
+    <div class="project-card">
+      <iframe width="300" height="200" src="https://www.youtube.com/embed/Z_Q9kzPUhVg" 
+        title="Level GitHub Biar Keren" frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen></iframe>
+      <p>Level GitHub Biar Keren</p>
+    </div>
+
+    <div class="project-card">
+      <iframe width="300" height="200" src="https://www.youtube.com/embed/ChR5SaHxOrg" 
+        title="Cyber Security" frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen></iframe>
+      <p>Cyber Security</p>
+    </div>
+
+  </div>
+</section>
+<section id="services">
+<h2>Services</h2>
+<div class="skills-grid">
+  <div class="skill-card"><strong>Web Development</strong><p>Mengembangkan situs web responsif dan futuristik menggunakan HTML, CSS, JavaScript, dan React. Fokus pada performa, interaktivitas, dan UX modern.</p></div>
+  <div class="skill-card"><strong>UI/UX Design</strong><p>Mendesain prototipe UI/UX dengan Figma dan Tailwind, menciptakan pengalaman interaktif yang intuitif dan estetik.</p></div>
+  <div class="skill-card"><strong>Animation</strong><p>Menerapkan animasi modern, neon effects, dan transisi halus untuk membuat website lebih hidup dan futuristik.</p></div>
+  <div class="skill-card"><strong>Consultation</strong><p>Memberikan konsultasi desain dan development untuk meningkatkan branding digital dan performa website klien.</p></div>
+</div>
+</section>
+
+<section id="blog">
+  <h2>Blog & Articles</h2>
+  <p>Berbagi tips, tutorial, dan insight seputar frontend development, UI/UX, dan desain futuristik.</p>
+
+  <div class="projects-grid">
+    <!-- Tips CSS Neon -->
+    <div class="project-card">
+      <iframe width="300" height="200" src="https://www.youtube.com/embed/ezP4kbOvs_E"
+        title="Tips CSS Neon" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+      <p>Tips CSS Neon</p>
+    </div>
+
+    <!-- Membuat website kedai kopi -->
+    <div class="project-card">
+      <iframe width="300" height="200" src="https://www.youtube.com/embed/MCVkMmYL-aY"
+        title="Membuat website kedai kopi" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+      <p>Membuat website kedai kopi</p>
+    </div>
+
+    <!-- React Project Portofolio -->
+    <div class="project-card">
+      <iframe width="300" height="200" src="https://www.youtube.com/embed/-u3vE84Wo_U"
+        title="React Project Portofolio" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media
